@@ -1,0 +1,250 @@
+.site-shell {
+  min-height: 100vh;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-brand {
+  font-family: Fraunces, serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.site-links a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.site-links a.active {
+  color: var(--sage-deep);
+  font-weight: 700;
+}
+
+.site-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-main {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+h1,
+h2 {
+  font-family: Fraunces, serif;
+  margin: 0 0 0.6rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--clay);
+  margin: 0 0 0.35rem;
+}
+
+.auth-page,
+.ai-page,
+.about-page,
+.reports-page,
+.vacations-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form,
+.stack-form,
+.about-card,
+.result-card,
+.chart-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.auth-form,
+.stack-form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 520px;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  background: white;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button,
+.button-link {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  background: var(--sage);
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  width: fit-content;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+button.liked {
+  background: var(--clay);
+}
+
+.form-error {
+  color: var(--danger);
+  margin: 0;
+}
+
+.page-status {
+  color: var(--muted);
+}
+
+.page-heading,
+.filter-row,
+.pagination,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-row button,
+.pagination button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.filter-row button.active {
+  background: var(--sage);
+  color: white;
+}
+
+.vacation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.vacation-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.vacation-card img,
+.preview-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.vacation-card-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.vacation-card-body > button,
+.vacation-card-body > .card-actions {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.vacation-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.vacation-price,
+.vacation-likes {
+  color: var(--ink) !important;
+  font-weight: 700;
+}
+
+.preview-image {
+  border-radius: 12px;
+  height: 160px;
+}
+
+.result-card {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .vacation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-user {
+    margin-left: 0;
+  }
+
+  .vacation-grid {
+    grid-template-columns: 1fr;
+  }
+}

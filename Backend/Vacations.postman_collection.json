@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "Vacations API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Maya\",\n  \"lastName\": \"Israeli\",\n  \"email\": \"maya@vacations.com\",\n  \"password\": \"Maya1\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@vacations.com\",\n  \"password\": \"User1\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@vacations.com\",\n  \"password\": \"Admin1\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vacations",
+      "item": [
+        {
+          "name": "List vacations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/vacations"
+          }
+        },
+        {
+          "name": "Get vacation",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/vacations/1"
+          }
+        },
+        {
+          "name": "Like vacation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/vacations/1/likes"
+          }
+        },
+        {
+          "name": "Unlike vacation",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/vacations/1/likes"
+          }
+        },
+        {
+          "name": "Create vacation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "destination", "value": "Vienna, Austria", "type": "text" },
+                { "key": "description", "value": "Coffee houses and palaces.", "type": "text" },
+                { "key": "startDate", "value": "2027-07-01", "type": "text" },
+                { "key": "endDate", "value": "2027-07-08", "type": "text" },
+                { "key": "price", "value": "1800", "type": "text" },
+                { "key": "image", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/vacations"
+          }
+        },
+        {
+          "name": "Update vacation",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "destination", "value": "Vienna, Austria", "type": "text" },
+                { "key": "description", "value": "Updated description.", "type": "text" },
+                { "key": "startDate", "value": "2026-01-01", "type": "text" },
+                { "key": "endDate", "value": "2026-01-08", "type": "text" },
+                { "key": "price", "value": "1700", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/vacations/1"
+          }
+        },
+        {
+          "name": "Delete vacation",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/vacations/15"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Likes report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/likes"
+          }
+        },
+        {
+          "name": "Download CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/likes.csv"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI and MCP",
+      "item": [
+        {
+          "name": "AI recommendation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Lisbon, Portugal\"\n}"
+            },
+            "url": "{{baseUrl}}/ai/recommend"
+          }
+        },
+        {
+          "name": "Ask database via MCP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How many active vacations are there right now?\"\n}"
+            },
+            "url": "{{baseUrl}}/ai/mcp"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  --ink: #1f2a24;
+  --muted: #5d6b63;
+  --paper: #f4efe6;
+  --card: #fffdf8;
+  --line: rgba(31, 42, 36, 0.12);
+  --sage: #2f6b4f;
+  --sage-deep: #214c38;
+  --clay: #c46b3a;
+  --danger: #9b3a2f;
+  --shadow: 0 16px 40px rgba(31, 42, 36, 0.08);
+  --radius: 16px;
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(196, 107, 58, 0.12), transparent 32%),
+    var(--paper);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--sage-deep);
+}
