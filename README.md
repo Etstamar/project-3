@@ -38,5 +38,3 @@ docker compose up -d --build
 3. Copy `Backend/.env.example` to `Backend/.env` and fill in the values.
 4. In `Backend`: `npm install` then `npm run dev`.
 5. In `Frontend`: `npm install` then `npm run dev`.
-
-Do not commit API keys. Keep `OPENAI_API_KEY` in `.env` files only.
